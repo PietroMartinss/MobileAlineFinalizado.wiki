@@ -34,7 +34,7 @@ Os textos e a imagem apresentados na tela são obtidos do objeto `Filme`, criado
 
 ## 2.2 Tela de Informações
 
-<img width="1906" height="842" alt="32" src="https://github.com/user-attachments/assets/e6c9f7af-608c-48e9-8a43-d203c173056c" />
+<img src="https://github.com/user-attachments/assets/e6c9f7af-608c-48e9-8a43-d203c173056c" />
 
 ### Finalidade da tela
 
@@ -72,7 +72,7 @@ Todo o conteúdo da tela é obtido do objeto `Filme`, que é criado a partir do 
 
 ## 2.3 Tela de Elenco
 
-<img width="1915" height="572" alt="43" src="https://github.com/user-attachments/assets/0cf48b09-4d05-4357-a599-40b402290353" />
+<img src="https://github.com/user-attachments/assets/0cf48b09-4d05-4357-a599-40b402290353" />
 
 
 ### Finalidade da tela
