@@ -4,13 +4,6 @@ Wiki do aplicativo Flutter desenvolvido sobre o filme **Labirinto: A Magia do Te
 
 O aplicativo é orientado a objetos: todo o conteúdo exibido nas telas (dados do filme, elenco e equipe técnica) é carregado de arquivos JSON e convertido em objetos Dart antes de ser exibido pelos Widgets — nenhum texto de conteúdo é digitado diretamente na interface.
 
-## Páginas
-
-1. [Dados do filme](01-Dados-do-filme.md)
-2. [Protótipo](02-Prototipo.md)
-3. [Descrição dos elementos](03-Descricao-dos-elementos.md)
-4. [Funcionalidades e implementações](04-Funcionalidades-e-Implementacoes.md)
-5. [Referências](05-Referencias.md)
 
 ## Estrutura geral do projeto
 
