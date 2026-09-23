@@ -1,101 +1,52 @@
-# Wiki — Labirinto: A Magia do Tempo
+# Dados do filme
 
-## 1. Dados do filme
-
-### 1.1 Identificação
-
-**Título:** Labirinto: A Magia do Tempo  
-**Título original:** Labyrinth  
-**Ano de lançamento:** 1986  
-**Duração:** 101 minutos  
-**Direção:** Jim Henson  
-**Roteiro:** Terry Jones  
-**Gênero:** Fantasia e aventura  
-
-### 1.2 Enredo
-
-O filme acompanha Sarah, uma adolescente que precisa entrar em um mundo fantástico para salvar seu irmão mais novo, Toby. O bebê é levado por Jareth, o Rei dos Duendes, e Sarah recebe um período limitado para atravessar um enorme labirinto e chegar ao castelo onde seu irmão está.
-
-Durante sua jornada, Sarah encontra diferentes criaturas e personagens, enfrenta desafios e precisa resolver os enigmas do labirinto para continuar avançando.
-
-A história combina elementos de fantasia, aventura, criaturas fantásticas e situações que fazem a protagonista amadurecer durante sua jornada.
-
-### 1.3 Dados técnicos
-
+## Identificação
 - **Título:** Labirinto: A Magia do Tempo
 - **Título original:** Labyrinth
 - **Ano:** 1986
 - **Duração:** 101 minutos
-- **Direção:** Jim Henson
-- **Roteiro:** Terry Jones
-- **História:** Dennis Lee e Jim Henson
-- **Produção:** Eric Rattray
-- **Produção executiva:** George Lucas e David Lazer
-- **Fotografia:** Alex Thomson
-- **Edição:** John Grover
-- **Direção de elenco:** Jane Jenkins
-- **Designer de produção:** Elliot Scott
-- **Figurinos:** Ellis Flyte, Brian Froud e Polly Smith
-- **Composição musical:** Trevor Jones
-- **Maquiagem:** Nick Dudman, Derry Haws e Wally Schneiderman
+- **Diretor:** Jim Henson
+- **Gênero:** Fantasia e aventura
 
-### 1.4 Elenco principal
+## Enredo
+Sarah é uma adolescente que precisa atravessar um misterioso labirinto para salvar seu irmão Toby, levado por Jareth, o Rei dos Duendes. Durante a jornada, ela enfrenta desafios, criaturas fantásticas e enigmas.
 
-#### David Bowie — Jareth
+## Elenco principal
+| Ator | Personagem |
+|---|---|
+| David Bowie | Jareth |
+| Jennifer Connelly | Sarah |
+| Toby Froud | Toby |
+| Shelley Thompson | Madrasta de Sarah |
+| Christopher Malcolm | Pai de Sarah |
+| Shari Weiser | Hoggle |
+| Brian Henson | Hoggle / Goblin |
+| Ron Mueck | Ludo / Firey 2 / Goblin |
+| Rob Mills | Ludo / Firey 3 |
+| Dave Goelz | Didymus / outras criaturas |
+| Frank Oz | The Wiseman |
 
-David Bowie interpreta Jareth, o Rei dos Duendes, responsável por levar Toby para seu reino.
+## Equipe técnica principal
+| Nome | Função |
+|---|---|
+| Jim Henson | Diretor |
+| Terry Jones | Roteirista |
+| Dennis Lee | História |
+| Eric Rattray | Produtor |
+| George Lucas | Produtor executivo |
+| David Lazer | Produtor executivo / supervisor |
+| Alex Thomson | Diretor de fotografia |
+| John Grover | Editor |
+| Jane Jenkins | Diretora de casting |
+| Elliot Scott | Designer de produção |
+| Ellis Flyte / Brian Froud / Polly Smith | Figurino (Creature Shop) |
+| Trevor Jones | Compositor |
+| Nick Dudman / Derry Haws / Wally Schneiderman | Maquiagem |
 
-#### Jennifer Connelly — Sarah
-
-Jennifer Connelly interpreta Sarah, protagonista da história, que atravessa o labirinto para resgatar seu irmão.
-
-#### Toby Froud — Toby
-
-Toby Froud interpreta Toby, o bebê que é levado para o reino dos Duendes.
-
-#### Shelley Thompson — Madrasta de Sarah
-
-Shelley Thompson interpreta a madrasta de Sarah.
-
-#### Christopher Malcolm — Pai de Sarah
-
-Christopher Malcolm interpreta o pai de Sarah.
-
-#### Shari Weiser — Hoggle
-
-Shari Weiser participa da interpretação física de Hoggle.
-
-#### Brian Henson — Hoggle / Goblin
-
-Brian Henson participa da manipulação e interpretação de personagens e criaturas do filme.
-
-#### Ron Mueck — Ludo / Firey
-
-Ron Mueck participa da interpretação e manipulação de criaturas do filme.
-
-#### Rob Mills — Ludo / Firey
-
-Rob Mills participa da interpretação de personagens e criaturas.
-
-#### Dave Goelz — Didymus e outras criaturas
-
-Dave Goelz participa da interpretação e voz de diversos personagens e criaturas.
-
-#### Frank Oz — The Wiseman
-
-Frank Oz interpreta e dá voz ao The Wiseman.
-
-### 1.5 Curiosidades
-
-- Jim Henson, conhecido principalmente por seu trabalho com os Muppets, dirigiu o filme.
-- David Bowie interpreta Jareth e também participa da trilha sonora.
+## Curiosidades
+- O filme foi dirigido por Jim Henson, criador dos Muppets.
+- David Bowie interpreta Jareth e também compôs músicas da trilha sonora (ex.: *Magic Dance*).
 - George Lucas participou como produtor executivo.
-- Brian Froud participou do desenvolvimento visual e dos figurinos do filme.
-- O filme utiliza diversas técnicas de manipulação de marionetes, fantasias e criaturas.
-- David Bowie escreveu e interpretou músicas utilizadas no filme, incluindo "Magic Dance".
+- Brian Froud participou do design de produção e do design de figurinos/criaturas.
 
-### 1.6 Pôster do filme
-
-<img alt="poster" src="https://github.com/user-attachments/assets/75d71545-7d04-4d86-8331-735a0cc548aa" />
-
----
+> Todos os dados acima **não estão digitados nas telas do app**: eles vêm do objeto `Filme`, carregado a partir de `assets/data/filme.json`. Veja a estrutura completa em [Descrição dos elementos](03-Descricao-dos-elementos.md).
