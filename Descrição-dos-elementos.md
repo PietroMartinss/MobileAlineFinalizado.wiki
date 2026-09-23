@@ -1,9 +1,5 @@
 # Descrição dos elementos
 
-Para cada tela: finalidade (resumida), Widget de cada elemento visual, a classe/atributo/método associado, e a estrutura do(s) arquivo(s) JSON que alimentam o conteúdo.
-
----
-
 ## 1. Tela Inicial
 
 **Finalidade:** apresentar o filme e servir de porta de entrada para o app.
