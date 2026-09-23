@@ -1,5 +1,7 @@
 # 2. Protótipo
 
+protótipo idealizado diretamente no flutter para facilitar melhorias futuras.
+
 ## 2.1 Tela Inicial
 
 <img width="725" height="951" alt="12" src="https://github.com/user-attachments/assets/50d18027-6c7c-4c92-8cb0-b9cf90a2eeb3" />
