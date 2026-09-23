@@ -1,160 +1,58 @@
-# Descrição dos elementos
+# Funcionalidades e implementações
 
-## 1. Tela Inicial
+## Carregamento de dados (comum a todas as telas)
+Nenhuma tela contém texto de conteúdo fixo. Todas seguem o mesmo fluxo:
 
-**Finalidade:** apresentar o filme e servir de porta de entrada para o app.
-
-| Elemento visual | Widget | Classe/atributo/método associado |
-|---|---|---|
-| Pôster | `Image.asset` | `Filme.imagem` |
-| Título do filme | `Text` | `Filme.titulo` |
-| Ano e duração | `Text` | `Filme.ano`, `Filme.duracao` |
-| Botão "Informações do filme" | `ElevatedButton` (helper `_botao`) | `Navigator.push` → `TelaInformacoes` |
-| Botão "Elenco" | `ElevatedButton` (helper `_botao`) | `Navigator.push` → `TelaElenco` |
-| Botão "Equipe técnica" | `ElevatedButton` (helper `_botao`) | `Navigator.push` → `TelaEquipe` |
-| Indicador de carregamento | `CircularProgressIndicator` | `FutureBuilder<List<Filme>>` (estado `ConnectionState.waiting`) |
-| Mensagem de erro | `Text` | `snapshot.hasError` / `servico.carregarFilmes()` |
-
-**JSON utilizado:** `assets/data/filme.json` (é uma lista com um único objeto; a tela usa `snapshot.data!.first`).
-
-```json
-[
-  {
-    "titulo": "string",
-    "tituloOriginal": "string",
-    "ano": 1986,
-    "duracao": 101,
-    "imagem": "assets/images/poster.jpg"
-  }
-]
+```text
+Arquivo JSON → rootBundle.loadString() → jsonDecode() → List<dynamic>
+   → fromJson() de cada modelo → List<Filme> / List<Ator> / List<Equipe>
+   → FutureBuilder → Widgets da tela
 ```
 
----
+Isso é feito pela classe `ServicoJson`, que expõe `carregarFilmes()`, `carregarElenco()` e `carregarEquipe()`. Cada tela chama o método correspondente dentro de um `FutureBuilder`, mostrando `CircularProgressIndicator` enquanto carrega e uma mensagem de erro caso a leitura falhe.
 
-## 2. Tela Informações
+## Tela Inicial
+Carrega `List<Filme>` e usa `snapshot.data!.first` para obter o único filme cadastrado. Os botões de navegação usam `Navigator.push(context, MaterialPageRoute(builder: (_) => Tela...()))` para abrir as telas de Informações, Elenco e Equipe (navegação simples, sem parâmetros).
 
-**Finalidade:** apresentar todo o conteúdo textual do filme organizado em abas.
+**Print da tela:** `wiki/prints/tela-inicial.png` *(inserir após rodar o app)*
 
-| Elemento visual | Widget | Classe/atributo/método associado |
-|---|---|---|
-| Abas | `DefaultTabController`, `TabBar`, `Tab`, `TabBarView` | estrutura de interface (5 abas) |
-| Pôster (cabeçalho) | `Image.asset` | `Filme.imagem` |
-| Título e ano/duração (cabeçalho) | `Text` | `Filme.titulo`, `Filme.ano`, `Filme.duracao` |
-| Aba "Enredo" | `Text` | `Filme.sinopse` |
-| Aba "Dados técnicos" | `Column` + `Text` (mapeados) | `Filme.diretor`, `.genero`, `.roteiro`, `.diretorFotografia`, `.editor`, `.diretoraCasting`, `.designerProducao`, `.compositor` |
-| Aba "História" | `Column` + `Text` (`.map`) | `Filme.historia` (`List<String>`) |
-| Aba "Produção" | `Column` + `Text` (`.map`) | `Filme.produtores`, `.produtoresExecutivos`, `.figurinistas`, `.maquiagem` (todas `List<String>`) |
-| Botão "Site oficial do filme" | `ElevatedButton.icon` | `Filme.siteOficial` + método `abrirSite()` |
-| Aba "Curiosidades" | `Column` + `Text` (`.map`) | `Filme.curiosidades` (`List<String>`) |
+## Tela Informações
+Implementada com `DefaultTabController` de 5 abas. Cada aba é montada por um método privado (`_abaEnredo`, `_abaDadosTecnicos`, `_abaHistoria`, `_abaProducao`, `_abaCuriosidades`), que recebe o objeto `Filme` já carregado e monta os `Text`/`Column` a partir dos atributos e listas do objeto. Na aba "Produção", o botão de site oficial usa o pacote `url_launcher` para abrir `filme.siteOficial` no navegador do dispositivo.
 
-**JSON utilizado:** `assets/data/filme.json` (mesmo arquivo da Tela Inicial, usando praticamente todos os campos do objeto `Filme`):
+**Print da tela:** `wiki/prints/tela-informacoes.png` *(inserir após rodar o app)*
 
-```json
-[
-  {
-    "titulo": "string", "tituloOriginal": "string",
-    "ano": 1986, "duracao": 101,
-    "diretor": "string", "genero": "string",
-    "sinopse": "string", "roteiro": "string",
-    "historia": ["string"],
-    "produtores": ["string"], "produtoresExecutivos": ["string"],
-    "diretorFotografia": "string", "editor": "string",
-    "diretoraCasting": "string", "designerProducao": "string",
-    "figurinistas": ["string"], "compositor": "string",
-    "maquiagem": ["string"], "curiosidades": ["string"],
-    "imagem": "assets/images/poster.jpg", "siteOficial": "string"
-  }
-]
+## Tela Elenco
+Carrega `List<Ator>` e constrói um `Card` para cada ator com `.map().toList()`. Implementa a **navegação com parâmetro**: o botão "Ver detalhes" leva o objeto `Ator` já instanciado para a próxima tela, em vez de repetir a leitura do JSON:
+
+```dart
+Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (_) => TelaDetalhesAtor(ator: ator),
+  ),
+);
 ```
 
----
+O botão "Site oficial" só aparece quando `ator.possuiSiteOficial()` retorna `true`, e abre o link com `url_launcher`.
 
-## 3. Tela Elenco
+**Print da tela:** `wiki/prints/tela-elenco.png` *(inserir após rodar o app)*
 
-**Finalidade:** listar os integrantes do elenco em cartões e permitir navegar para os detalhes de cada um.
+## Tela Detalhes do Ator
+Recebe o `Ator` pelo construtor (`required this.ator`) — não faz nenhuma nova leitura de JSON. O método privado `_informacao(titulo, texto)` só desenha o bloco de texto quando o campo não é nulo/vazio (por isso campos opcionais como biografia ou curiosidade podem não aparecer para todos os atores). O botão de site oficial reaparece aqui, chamando `_abrirSite()`, que também usa `url_launcher`.
 
-| Elemento visual | Widget | Classe/atributo/método associado |
-|---|---|---|
-| Lista de atores | `Column` construída a partir de `List<Ator>.map()` | `ServicoJson.carregarElenco()` |
-| Cartão de cada ator | `Card` | objeto `Ator` |
-| Foto | `CircleAvatar` (`backgroundImage`) | `Ator.imagem` |
-| Nome | `Text` | `Ator.nome` |
-| Personagem | `Text` | `Ator.personagem` |
-| Descrição no filme | `Text` | `Ator.descricao` |
-| Botão "Ver detalhes" | `TextButton.icon` | `Navigator.push` → `TelaDetalhesAtor(ator: ator)` *(navegação com parâmetro)* |
-| Botão "Site oficial" (condicional) | `TextButton.icon` | `Ator.siteOficial` + `Ator.possuiSiteOficial()` + método `abrirSite(String)` |
-| Indicador de carregamento / erro | `CircularProgressIndicator` / `Text` | `FutureBuilder<List<Ator>>` |
+**Print da tela:** `wiki/prints/tela-detalhes-ator.png` *(inserir após rodar o app)*
 
-**JSON utilizado:** `assets/data/elenco.json` (lista de objetos, convertidos em `List<Ator>` por `Ator.fromJson()`):
+## Tela Equipe
+Carrega `List<Equipe>` e monta um `Card` para cada profissional, exibindo nome e função. É a tela mais simples do app em termos de widgets, mas segue o mesmo padrão de carregamento assíncrono via `FutureBuilder`.
 
-```json
-[
-  {
-    "nome": "string",
-    "personagem": "string",
-    "imagem": "assets/images/arquivo.jpg",
-    "descricao": "string",
-    "dataNascimento": "string ou null",
-    "localNascimento": "string ou null",
-    "biografia": "string ou null",
-    "curiosidade": "string ou null",
-    "siteOficial": "string (pode ser vazia)"
-  }
-]
-```
+**Print da tela:** `wiki/prints/tela-equipe.png` *(inserir após rodar o app)*
 
----
+## Navegação externa
+O pacote [`url_launcher`](https://pub.dev/packages/url_launcher) é usado em três pontos do app (Informações, Elenco e Detalhes do Ator) para abrir, no navegador padrão do dispositivo, os endereços salvos nos campos `siteOficial` dos JSONs.
 
-## 4. Tela Detalhes do Ator
+## Vídeo da navegação completa
+O vídeo deve mostrar, em uma gravação única, a sequência:
 
-**Finalidade:** exibir em profundidade o ator selecionado na Tela Elenco (recebido via construtor, não recarregado do JSON).
+`Tela Inicial → Informações do filme (percorrendo as 5 abas) → voltar → Elenco → Ver detalhes de um ator → Site oficial (se houver) → voltar → Elenco → voltar → Equipe técnica`
 
-| Elemento visual | Widget | Classe/atributo/método associado |
-|---|---|---|
-| Parâmetro recebido | construtor `TelaDetalhesAtor({required this.ator})` | objeto `Ator` enviado pela `TelaElenco` |
-| Foto | `ClipRRect` + `Image.asset` | `Ator.imagem` |
-| Nome | `Text` | `Ator.nome` |
-| Personagem | `Text` | `Ator.personagem` |
-| Participação em Labirinto | `Text` (helper `_informacao`) | `Ator.descricao` |
-| Data de nascimento | `Text` (helper `_informacao`, condicional) | `Ator.dataNascimento` |
-| Local de nascimento | `Text` (helper `_informacao`, condicional) | `Ator.localNascimento` |
-| Biografia | `Text` (helper `_informacao`, condicional) | `Ator.biografia` |
-| Curiosidade | `Text` (helper `_informacao`, condicional) | `Ator.curiosidade` |
-| Botão "Site oficial" (condicional) | `ElevatedButton.icon` | `Ator.possuiSiteOficial()` + método `_abrirSite()` |
-
-**JSON utilizado:** mesmo `assets/data/elenco.json` da Tela Elenco (nenhuma nova leitura de arquivo — o objeto já vem pronto pelo construtor).
-
----
-
-## 5. Tela Equipe
-
-**Finalidade:** listar os principais profissionais técnicos do filme e suas funções.
-
-| Elemento visual | Widget | Classe/atributo/método associado |
-|---|---|---|
-| Ícone de cabeçalho | `Icon` (`Icons.groups`) | elemento fixo de interface |
-| Lista da equipe | `Column` construída a partir de `List<Equipe>.map()` | `ServicoJson.carregarEquipe()` |
-| Cartão de cada profissional | `Card` | objeto `Equipe` |
-| Ícone do cartão | `Icon` (`Icons.person_outline`) | elemento fixo de interface |
-| Nome | `Text` | `Equipe.nome` |
-| Função | `Text` | `Equipe.funcao` |
-| Indicador de carregamento / erro | `CircularProgressIndicator` / `Text` | `FutureBuilder<List<Equipe>>` |
-
-**JSON utilizado:** `assets/data/equipe.json` (lista de objetos, convertida em `List<Equipe>` por `Equipe.fromJson()`):
-
-```json
-[
-  { "nome": "string", "funcao": "string" }
-]
-```
-
----
-
-## Resumo das classes envolvidas
-
-| Classe | Atributos principais | Método(s) |
-|---|---|---|
-| `Filme` | título, ano, duração, diretor, sinopse, listas de produção e curiosidades, imagem, siteOficial | `Filme.fromJson()` |
-| `Ator` | nome, personagem, imagem, descrição, dados biográficos opcionais, siteOficial | `Ator.fromJson()`, `possuiSiteOficial()` |
-| `Equipe` | nome, função | `Equipe.fromJson()` |
-| `ServicoJson` | — | `carregarFilmes()`, `carregarElenco()`, `carregarEquipe()` |### 
+**Link do vídeo:** *(inserir aqui o link do YouTube/Drive ou o caminho do arquivo no repositório, ex.: `wiki/video/navegacao-completa.mp4`)*
